@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>山的記憶｜花蓮・卓溪 2天1夜 深度歷史與自然之旅</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              DEFAULT: '#46583D',
+              dark: '#313F2B',
+              light: '#647958',
+              mist: '#E6ECE0',
+            },
+            parchment: {
+              DEFAULT: '#FAF6EE',
+              card: '#F2EBDC',
+              deep: '#E5DCC6',
+            },
+            ink: {
+              DEFAULT: '#262E22',
+              muted: '#596353',
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', '"Songti TC"', 'serif'],
+            sans: ['"Noto Serif TC"', '"Inter"', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF6EE;
+      color: #262E22;
+      font-family: 'Noto Serif TC', 'Songti TC', serif;
+      letter-spacing: 0.02em;
+    }
+    .section-divider {
+      border-top: 1px solid rgba(70, 88, 61, 0.14);
+    }
+    .fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-forest selection:text-parchment">
+
+  <!-- 頂部結構化導覽列 -->
+  <header class="sticky top-0 z-40 bg-parchment/95 backdrop-blur-md border-b border-forest/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="font-bold text-lg sm:text-xl tracking-wider text-forest-dark hover:text-forest transition-colors shrink-0">
+        山的記憶
+      </a>
+
+      <!-- 桌機版膠囊選單按鈕 -->
+      <nav class="hidden lg:flex items-center gap-1.5 bg-parchment-card/80 p-1 rounded-full border border-forest/15">
+        <a href="#features" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-ink hover:bg-parchment hover:text-forest-dark transition-all">01 旅遊特色</a>
+        <a href="#concept" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-ink hover:bg-parchment hover:text-forest-dark transition-all">02 理念</a>
+        <a href="#itinerary" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-ink hover:bg-parchment hover:text-forest-dark transition-all">03 行程規劃</a>
+        <a href="#info" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-ink hover:bg-parchment hover:text-forest-dark transition-all">04 旅遊資訊</a>
+        <a href="#booking" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-ink hover:bg-parchment hover:text-forest-dark transition-all">05 線上報名</a>
+      </nav>
+
+      <!-- 右側快速按鈕 + 漢堡目錄選單 -->
+      <div class="flex items-center gap-2.5">
+        <a href="#booking" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-forest text-parchment text-xs font-medium hover:bg-forest-dark transition-colors shadow-sm">
+          <span>線上報名</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+        <button id="menu-toggle-btn" type="button" aria-label="開啟目錄選單" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-forest/25 bg-parchment hover:bg-parchment-card text-forest-dark text-xs font-medium transition-colors">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">目錄</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 編號跳轉目錄抽屜 -->
+    <div id="nav-drawer" class="hidden bg-parchment border-t border-forest/15 shadow-lg">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <a href="#features" class="drawer-link flex items-center justify-between p-3.5 rounded-2xl bg-parchment-card/70 hover:bg-forest hover:text-parchment border border-forest/10 transition-all group">
+          <div>
+            <div class="text-[11px] tracking-widest opacity-70">01</div>
+            <div class="font-semibold text-sm">旅遊特色</div>
+          </div>
+          <i data-lucide="arrow-right" class="w-4 h-4 opacity-60 group-hover:translate-x-0.5 transition-transform"></i>
+        </a>
+        <a href="#concept" class="drawer-link flex items-center justify-between p-3.5 rounded-2xl bg-parchment-card/70 hover:bg-forest hover:text-parchment border border-forest/10 transition-all group">
+          <div>
+            <div class="text-[11px] tracking-widest opacity-70">02</div>
+            <div class="font-semibold text-sm">理念</div>
+          </div>
+          <i data-lucide="arrow-right" class="w-4 h-4 opacity-60 group-hover:translate-x-0.5 transition-transform"></i>
+        </a>
+        <a href="#itinerary" class="drawer-link flex items-center justify-between p-3.5 rounded-2xl bg-parchment-card/70 hover:bg-forest hover:text-parchment border border-forest/10 transition-all group">
+          <div>
+            <div class="text-[11px] tracking-widest opacity-70">03</div>
+            <div class="font-semibold text-sm">行程規劃</div>
+          </div>
+          <i data-lucide="arrow-right" class="w-4 h-4 opacity-60 group-hover:translate-x-0.5 transition-transform"></i>
+        </a>
+        <a href="#info" class="drawer-link flex items-center justify-between p-3.5 rounded-2xl bg-parchment-card/70 hover:bg-forest hover:text-parchment border border-forest/10 transition-all group">
+          <div>
+            <div class="text-[11px] tracking-widest opacity-70">04</div>
+            <div class="font-semibold text-sm">旅遊資訊</div>
+          </div>
+          <i data-lucide="arrow-right" class="w-4 h-4 opacity-60 group-hover:translate-x-0.5 transition-transform"></i>
+        </a>
+        <a href="#booking" class="drawer-link flex items-center justify-between p-3.5 rounded-2xl bg-forest text-parchment hover:bg-forest-dark border border-forest transition-all group">
+          <div>
+            <div class="text-[11px] tracking-widest opacity-80">05</div>
+            <div class="font-semibold text-sm">線上報名</div>
+          </div>
+          <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero：山水畫直接融入首頁背景（無框框與框內文字） -->
+  <section id="top" class="relative overflow-hidden min-h-[520px] sm:min-h-[580px] flex items-center justify-center">
+    <img
+      src=""
+      data-img-key="hero"
+      alt="花蓮卓溪水彩山谷風景"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-parchment/80 via-parchment/55 to-parchment"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-16 text-center space-y-6">
+      <div>
+        <div class="text-xs tracking-[0.28em] text-forest-dark font-semibold mb-3">HUALIEN · ZHUOXI</div>
+        <h1 class="text-5xl sm:text-6xl md:text-7xl font-bold text-forest-dark tracking-wider leading-tight">
+          山的記憶
+        </h1>
+        <p class="text-lg sm:text-2xl text-ink font-medium mt-3">
+          花蓮・卓溪 2天1夜 深度歷史與自然之旅
+        </p>
+      </div>
+
+      <p class="text-ink-muted text-base sm:text-lg italic">
+        「一場走入歷史與自然的旅程」
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a href="#itinerary" class="px-6 py-3 rounded-full bg-forest text-parchment text-sm font-medium hover:bg-forest-dark transition-all shadow-sm inline-flex items-center gap-2">
+          <span>瀏覽行程規劃</span>
+          <i data-lucide="arrow-down" class="w-4 h-4"></i>
+        </a>
+        <a href="#booking" class="px-6 py-3 rounded-full bg-parchment/90 text-forest-dark border border-forest/25 text-sm font-medium hover:bg-parchment-card transition-all inline-flex items-center gap-2">
+          <i data-lucide="edit-3" class="w-4 h-4"></i>
+          <span>前往線上報名</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 | 旅遊特色 -->
+  <section id="features" class="py-16 sm:py-20 bg-parchment-card/45 section-divider">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <div class="text-xs tracking-[0.25em] text-forest font-semibold mb-1.5">01 | HIGHLIGHTS</div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-forest-dark">旅遊特色</h2>
+        </div>
+
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="bg-parchment rounded-3xl overflow-hidden border border-forest/15 shadow-sm hover:shadow-md transition-all flex flex-col">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="" data-img-key="bridge" alt="歷史探索：卓溪吊橋與山谷水彩插畫" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <span class="text-xs tracking-widest text-forest font-semibold mb-1">01 · 認識歷史</span>
+            <h3 class="text-2xl font-bold text-forest-dark mb-1">歷史探索</h3>
+            <div class="text-sm font-semibold text-forest mb-2.5">認識大分事件</div>
+            <p class="text-ink-muted text-sm leading-relaxed">
+              認識布農族的勇氣與堅持。歷史不只是課本上的年份——在卓溪的群山之間，大分事件的脈絡仍深深牽動著古楓部落族人的遷徙故事與文化認同。
+            </p>
+          </div>
+        </article>
+
+        <article class="bg-parchment rounded-3xl overflow-hidden border border-forest/15 shadow-sm hover:shadow-md transition-all flex flex-col">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="" data-img-key="waterfall" alt="自然風光：純淨卓溪瀑布溪流水彩插畫" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <span class="text-xs tracking-widest text-forest font-semibold mb-1">02 · 走進部落</span>
+            <h3 class="text-2xl font-bold text-forest-dark mb-1">自然風光</h3>
+            <div class="text-sm font-semibold text-forest mb-2.5">踏入伊入柑與古楓部落</div>
+            <p class="text-ink-muted text-sm leading-relaxed">
+              漫步純淨的卓溪。從政大校門口出發，走進伊入柑布農部落環境教育中心與古楓部落，在清澈溪谷與山嵐間感受部落的真實日常。
+            </p>
+          </div>
+        </article>
+
+        <article class="bg-parchment rounded-3xl overflow-hidden border border-forest/15 shadow-sm hover:shadow-md transition-all flex flex-col">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="" data-img-key="cabin" alt="部落文化：木屋與古楓部落水彩插畫" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <span class="text-xs tracking-widest text-forest font-semibold mb-1">03 · 體驗文化</span>
+            <h3 class="text-2xl font-bold text-forest-dark mb-1">部落文化</h3>
+            <div class="text-sm font-semibold text-forest mb-2.5">原民美食與文化交流</div>
+            <p class="text-ink-muted text-sm leading-relaxed">
+              感受古楓溫暖人情。透過在地風味餐飲、部落導覽與自然環境探索，親身參與並理解布農族的文化內涵與生活智慧。
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 | 主題與理念（靜態卡片呈現，分段文字） -->
+  <section id="concept" class="py-16 sm:py-20 section-divider">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs tracking-[0.25em] text-forest font-semibold mb-1.5">02 | CONCEPT</div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-forest-dark">理念</h2>
+        </div>
+        <p class="text-sm text-ink-muted max-w-md">
+          從認識大分事件的歷史脈絡出發，走進布農族當代部落生活，感受人與土地的連結。
+        </p>
+      </div>
+
+      <!-- 企劃書理念全文（空行分兩段） -->
+      <div class="bg-parchment-card/70 border border-forest/15 rounded-3xl p-7 sm:p-10 shadow-sm space-y-6">
+        <p class="text-base sm:text-lg leading-loose text-ink font-medium">
+          本次規劃為期兩天一夜的人文輕旅行，將前往與大分事件歷史脈絡具有關聯的古楓部落。希望透過此次旅程，帶領參與者從認識歷史出發，進一步了解大分事件的背景與布農族的歷史記憶，並實際走進部落，認識布農族的生活方式、文化傳承及地方特色。
+        </p>
+        <p class="text-base sm:text-lg leading-loose text-ink font-medium">
+          行程中也將結合在地飲食、部落導覽、文化交流與自然環境探索等活動，讓參與者不僅透過聆聽與學習文化，更能藉由親身參與體驗，深入理解布農族的文化內涵，感受歷史與當代部落生活之間的連結。
+        </p>
+      </div>
+
+      <!-- 大分事件歷史背景卡片（靜態呈現） -->
+      <div class="bg-forest-dark text-parchment rounded-3xl p-7 sm:p-10 shadow-sm">
+        <div class="pb-5 mb-6 border-b border-parchment/20">
+          <span class="text-xs tracking-[0.22em] text-forest-mist/80 font-semibold">HISTORICAL CONTEXT</span>
+          <h3 class="text-2xl sm:text-3xl font-bold mt-1">大分事件</h3>
+          <p class="text-sm text-parchment/70 mt-1.5">「一段不該被遺忘的歷史」</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm sm:text-base leading-relaxed">
+          <div class="bg-parchment/10 rounded-2xl p-5 border border-parchment/15">
+            <div class="text-xs font-bold tracking-widest text-forest-mist mb-2">1915 · 05 · 17</div>
+            <h4 class="font-bold text-lg mb-2">大分駐在所抗日事件</h4>
+            <p class="text-parchment/85 text-sm">
+              1915年，發生於花蓮卓溪鄉的布農族武裝抗日事件。因日方採樟腦壓迫生計並沒收槍枝，引發族人於5月17日突襲大分駐在所，殲滅12名日警。
+            </p>
+          </div>
+          <div class="bg-parchment/10 rounded-2xl p-5 border border-parchment/15">
+            <div class="text-xs font-bold tracking-widest text-forest-mist mb-2">1915 — 1933</div>
+            <h4 class="font-bold text-lg mb-2">隨拉荷・阿雷遷往高雄</h4>
+            <p class="text-parchment/85 text-sm">
+              事後族人隨頭目拉荷・阿雷遷往高雄山區建立據點並持續抗日，展現布農族守護尊嚴與家園的堅定意志。
+            </p>
+          </div>
+          <div class="bg-parchment/10 rounded-2xl p-5 border border-parchment/15">
+            <div class="text-xs font-bold tracking-widest text-forest-mist mb-2">1933 — 今日</div>
+            <h4 class="font-bold text-lg mb-2">和解與土地的重要記憶</h4>
+            <p class="text-parchment/85 text-sm">
+              歷經十八年抗爭，至1933年才達成和解。這段歷史至今仍是這片土地與古楓部落不可抹滅的重要記憶。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- YouTube 介紹影片（位於綠色大分事件介紹下方） -->
+      <div class="bg-parchment border border-forest/15 rounded-3xl p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <div>
+            <div class="text-xs tracking-widest text-forest font-semibold">VIDEO INTRODUCTION</div>
+            <h3 class="text-xl sm:text-2xl font-bold text-forest-dark mt-0.5">大分事件介紹影片</h3>
+          </div>
+          <a href="https://youtu.be/3IZYGehIffY?si=Akk5wZ1tuNkLWTtC" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-forest-mist text-forest-dark hover:bg-forest hover:text-parchment text-xs font-medium transition-colors">
+            <i data-lucide="play-circle" class="w-4 h-4"></i>
+            <span>前往 YouTube 觀看</span>
+          </a>
+        </div>
+        <div class="aspect-video w-full rounded-2xl overflow-hidden border border-forest/15 bg-forest-dark/90">
+          <iframe
+            class="w-full h-full"
+            src="https://www.youtube-nocookie.com/embed/3IZYGehIffY?rel=0"
+            title="大分事件介紹影片"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 | 行程規劃（靜態雙欄卡片呈現，含山水插畫，無按鈕切換） -->
+  <section id="itinerary" class="py-16 sm:py-20 bg-parchment-card/45 section-divider">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <div class="text-xs tracking-[0.25em] text-forest font-semibold mb-1.5">03 | ITINERARY</div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-forest-dark">行程規劃</h2>
+        </div>
+        <p class="text-sm text-ink-muted">兩天一夜深度歷史與自然之旅完整時間表</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- DAY 1 卡片 -->
+        <article class="bg-parchment rounded-3xl overflow-hidden border border-forest/15 shadow-sm flex flex-col">
+          <div class="aspect-[16/9] overflow-hidden">
+            <img src="" data-img-key="cabin" alt="DAY 1 走進山林水彩插畫" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-7 sm:p-8 flex-1">
+            <div class="flex items-center justify-between pb-5 mb-6 border-b border-forest/15">
+              <div>
+                <span class="text-xs tracking-widest text-forest font-semibold">DAY 1</span>
+                <h3 class="text-2xl sm:text-3xl font-bold text-forest-dark mt-1">走進山林</h3>
+                <p class="text-sm text-ink-muted mt-1">在山水間，感受土地的溫度</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-forest-mist text-forest-dark text-xs font-semibold">第一天</span>
+            </div>
+
+            <div class="space-y-6 border-l-2 border-forest/25 pl-5 ml-2">
+              <div class="relative">
+                <span class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-forest border-2 border-parchment"></span>
+                <div class="text-xs font-bold tracking-wider text-forest">07:00</div>
+                <h4 class="text-lg font-bold text-forest-dark mt-0.5">政大校門口出發</h4>
+                <p class="text-sm text-ink-muted mt-1 leading-relaxed">於政治大學正門口集合，搭乘寬敞舒適大巴專車前往花蓮卓溪，由專業領隊隨行。</p>
+              </div>
+
+              <div class="relative">
+                <span class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-forest border-2 border-parchment"></span>
+                <div class="text-xs font-bold tracking-wider text-forest">12:00</div>
+                <h4 class="text-lg font-bold text-forest-dark mt-0.5">上福餐廳</h4>
+                <p class="text-sm text-ink-muted mt-1 leading-relaxed">抵達花蓮享用特色在地午餐，補充體力，準備午後深入布農部落。</p>
+              </div>
+
+              <div class="relative">
+                <span class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-forest border-2 border-parchment"></span>
+                <div class="text-xs font-bold tracking-wider text-forest">13:00</div>
+                <h4 class="text-lg font-bold text-forest-dark mt-0.5">伊入柑布農部落環境教育中心</h4>
+                <p class="text-sm text-ink-muted mt-1 leading-relaxed">體驗原民美食、生態導覽與布農族山林生活智慧。</p>
+              </div>
+
+              <div class="relative">
+                <span class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-forest border-2 border-parchment"></span>
+                <div class="text-xs font-bold tracking-wider text-forest">17:00</div>
+                <h4 class="text-lg font-bold text-forest-dark mt-0.5">貓頭鷹之家</h4>
+                <p class="text-sm text-ink-muted mt-1 leading-relaxed">傍晚入住山林休憩，在群山環抱下感受花蓮夜晚的寧靜與溫度。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DAY 2 卡片 -->
+        <article class="bg-parchment rounded-3xl overflow-hidden border border-forest/15 shadow-sm flex flex-col">
+          <div class="aspect-[16/9] overflow-hidden">
+            <img src="" data-img-key="bridge" alt="DAY 2 循跡卓溪吊橋水彩插畫" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-7 sm:p-8 flex-1">
+            <div class="flex items-center justify-between pb-5 mb-6 border-b border-forest/15">
+              <div>
+                <span class="text-xs tracking-widest text-forest font-semibold">DAY 2</span>
+                <h3 class="text-2xl sm:text-3xl font-bold text-forest-dark mt-1">循跡卓溪</h3>
+                <p class="text-sm text-ink-muted mt-1">走過歷史，傾聽他們的故事</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-forest-mist text-forest-dark text-xs font-semibold">第二天</span>
+            </div>
+
+            <div class="space-y-6 border-l-2 border-forest/25 pl-5 ml-2">
+              <div class="relative">
+                <span class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-forest border-2 border-parchment"></span>
+                <div class="text-xs font-bold tracking-wider text-forest">06:00</div>
+                <h4 class="text-lg font-bold text-forest-dark mt-0.5">享用飯店早餐</h4>
+                <p class="text-sm text-ink-muted mt-1 leading-relaxed">在晨曦與清新山林空氣中享用元氣早餐，為第二天的文化探索做好準備。</p>
+              </div>
+
+              <div class="relative">
+                <span class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-forest border-2 border-parchment"></span>
+                <div class="text-xs font-bold tracking-wider text-forest">13:00</div>
+                <h4 class="text-lg font-bold text-forest-dark mt-0.5">古楓部落探索</h4>
+                <p class="text-sm text-ink-muted mt-1 leading-relaxed">走訪與大分事件歷史脈絡相連的古楓部落，透過部落導覽與文化交流，感受古楓溫暖人情。</p>
+              </div>
+
+              <div class="relative">
+                <span class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-forest border-2 border-parchment"></span>
+                <div class="text-xs font-bold tracking-wider text-forest">15:00</div>
+                <h4 class="text-lg font-bold text-forest-dark mt-0.5">回到甜蜜的家</h4>
+                <p class="text-sm text-ink-muted mt-1 leading-relaxed">帶著滿滿的歷史故事與卓溪山林記憶搭乘專車返程，平安回到溫暖的家。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 | 旅遊資訊 -->
+  <section id="info" class="py-16 sm:py-20 section-divider">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <div class="text-xs tracking-[0.25em] text-forest font-semibold mb-1.5">04 | TRAVEL INFORMATION</div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-forest-dark">旅遊資訊</h2>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button id="copy-phone-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-forest text-parchment text-xs font-semibold hover:bg-forest-dark transition-colors">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>複製報名專線</span>
+          </button>
+          <button id="copy-link-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-parchment-card text-forest-dark border border-forest/20 text-xs font-semibold hover:bg-parchment-deep transition-colors">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+            <span>分享行程資訊</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-forest text-parchment rounded-3xl p-7 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-parchment/15 flex items-center justify-center mb-4">
+            <i data-lucide="calendar" class="w-5 h-5"></i>
+          </div>
+          <div class="text-xs tracking-wider text-parchment/75 mb-1">出發日期</div>
+          <h3 class="text-xl font-bold mb-2">即日起，歡迎踴躍報名</h3>
+          <p class="text-xs text-parchment/80 leading-relaxed">兩天一夜深度歷史與自然行程，歡迎個人或團體洽詢成團梯次。</p>
+        </div>
+
+        <div class="bg-forest text-parchment rounded-3xl p-7 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-parchment/15 flex items-center justify-center mb-4">
+            <i data-lucide="map-pin" class="w-5 h-5"></i>
+          </div>
+          <div class="text-xs tracking-wider text-parchment/75 mb-1">集合地點</div>
+          <h3 class="text-xl font-bold mb-2">政治大學正門</h3>
+          <p class="text-xs text-parchment/80 leading-relaxed">寬敞舒適大巴專車往返接駁，省去轉乘交通煩惱。</p>
+        </div>
+
+        <div class="bg-forest text-parchment rounded-3xl p-7 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-parchment/15 flex items-center justify-center mb-4">
+            <i data-lucide="phone" class="w-5 h-5"></i>
+          </div>
+          <div class="text-xs tracking-wider text-parchment/75 mb-1">報名專線</div>
+          <h3 class="text-xl font-bold mb-2">0905-593-666</h3>
+          <p class="text-xs text-parchment/80 leading-relaxed">專業服務，歡迎來電諮詢行程細節與包團需求。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 | 線上報名（保留原版前端選單樣式，後台串接 Google 表單） -->
+  <section id="booking" class="py-16 sm:py-20 bg-parchment-card/45 section-divider">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <div class="text-xs tracking-[0.25em] text-forest font-semibold mb-1.5">05 | ONLINE REGISTRATION</div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-forest-dark">線上報名</h2>
+        </div>
+        <p class="text-sm text-ink-muted">請填寫以下資訊，送出後將同步寫入後台報名表單並顯示確認通知</p>
+      </div>
+
+      <div class="bg-parchment border border-forest/15 rounded-3xl p-7 sm:p-10 shadow-sm">
+        <form id="booking-form" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="reg-name" class="block text-sm font-medium text-ink mb-1">聯絡人姓名 <span class="text-red-700">*</span></label>
+              <input id="reg-name" type="text" required placeholder="例如：林小山" class="w-full px-4 py-2.5 rounded-xl bg-parchment-card/50 border border-forest/25 focus:outline-none focus:ring-2 focus:ring-forest/40 text-sm" />
+            </div>
+            <div>
+              <label for="reg-phone" class="block text-sm font-medium text-ink mb-1">聯絡電話 <span class="text-red-700">*</span></label>
+              <input id="reg-phone" type="tel" required placeholder="09XX-XXX-XXX" class="w-full px-4 py-2.5 rounded-xl bg-parchment-card/50 border border-forest/25 focus:outline-none focus:ring-2 focus:ring-forest/40 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="reg-email" class="block text-sm font-medium text-ink mb-1">電子信箱 <span class="text-red-700">*</span></label>
+              <input id="reg-email" type="email" required placeholder="name@example.com" class="w-full px-4 py-2.5 rounded-xl bg-parchment-card/50 border border-forest/25 focus:outline-none focus:ring-2 focus:ring-forest/40 text-sm" />
+            </div>
+            <div>
+              <label for="reg-count" class="block text-sm font-medium text-ink mb-1">報名人數</label>
+              <select id="reg-count" class="w-full px-4 py-2.5 rounded-xl bg-parchment-card/50 border border-forest/25 focus:outline-none focus:ring-2 focus:ring-forest/40 text-sm">
+                <option value="1位">1 位</option>
+                <option value="2位" selected>2 位</option>
+                <option value="3位">3 位</option>
+                <option value="4位">4 位</option>
+                <option value="5位以上（團體洽詢）">5 位以上（團體洽詢）</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="reg-date" class="block text-sm font-medium text-ink mb-1">希望出發梯次 / 日期</label>
+            <input id="reg-date" type="date" class="w-full min-w-0 max-w-full px-4 py-2.5 rounded-xl bg-parchment-card/50 border border-forest/25 focus:outline-none focus:ring-2 focus:ring-forest/40 text-sm" />
+          </div>
+
+          <div>
+            <label for="reg-note" class="block text-sm font-medium text-ink mb-1">飲食習慣或備註事項</label>
+            <textarea id="reg-note" rows="3" placeholder="例如：素食、不吃牛羊，或需協助安排政大校門口集合事宜" class="w-full px-4 py-2.5 rounded-xl bg-parchment-card/50 border border-forest/25 focus:outline-none focus:ring-2 focus:ring-forest/40 text-sm"></textarea>
+          </div>
+
+          <button id="submit-btn" type="submit" class="w-full py-3.5 rounded-full bg-forest text-parchment text-sm font-semibold hover:bg-forest-dark transition-colors shadow-sm flex items-center justify-center gap-2">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>送出報名資料</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 精簡頁尾 -->
+  <footer class="bg-forest-dark text-parchment/70 py-6 border-t border-parchment/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-left">
+      <div class="text-xs text-parchment/65">台灣民族史 • 大分事件</div>
+    </div>
+  </footer>
+
+
+
+  <!-- 報名成功通知 Modal -->
+  <div id="booking-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-parchment border border-forest/20 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-xl fade-in">
+      <div class="w-12 h-12 rounded-full bg-forest text-parchment flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="check" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-2xl font-bold text-center text-forest-dark mb-2">已收到您的報名資料</h3>
+      <p id="modal-status-text" class="text-xs sm:text-sm text-center text-ink-muted mb-5">
+        感謝您的報名，領隊將於近期透過電話或信箱與您聯繫確認細節。
+      </p>
+      <div id="modal-summary" class="bg-parchment-card rounded-2xl p-4 text-sm text-ink space-y-2 mb-6 border border-forest/15"></div>
+      <button id="close-modal-btn" type="button" class="w-full py-3 rounded-full bg-forest text-parchment text-sm font-semibold hover:bg-forest-dark transition-colors">
+        返回網頁繼續瀏覽
+      </button>
+    </div>
+  </div>
+
+  <!-- 提示 Toast -->
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-forest-dark text-parchment px-5 py-3 rounded-full shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2">
+    <i data-lucide="check-circle" class="w-4 h-4 text-forest-mist"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    (function () {
+      var IMAGES = {
+        hero: 'images/hero.jpg',
+        waterfall: 'images/waterfall.jpg',
+        cabin: 'images/cabin.jpg',
+        bridge: 'images/bridge.jpg'
+      };
+      document.querySelectorAll('img[data-img-key]').forEach(function (el) {
+        var k = el.getAttribute('data-img-key');
+        if (IMAGES[k]) el.src = IMAGES[k];
+      });
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      // 1. 目錄抽屜選單切換
+      var menuToggleBtn = document.getElementById('menu-toggle-btn');
+      var navDrawer = document.getElementById('nav-drawer');
+      if (menuToggleBtn && navDrawer) {
+        menuToggleBtn.addEventListener('click', function () {
+          navDrawer.classList.toggle('hidden');
+        });
+        var drawerLinks = document.querySelectorAll('.drawer-link');
+        drawerLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            navDrawer.classList.add('hidden');
+          });
+        });
+      }
+
+      // 2. 複製功能與 Toast 提示
+      var toastTimer = null;
+      function showToast(msg) {
+        var toast = document.getElementById('toast');
+        var toastMsg = document.getElementById('toast-msg');
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.add('hidden');
+        }, 2600);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg);
+          }).catch(function () {
+            fallbackCopy(text, successMsg);
+          });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        var el = document.createElement('textarea');
+        el.value = text;
+        document.body.appendChild(el);
+        el.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast('請手動複製：' + text);
+        }
+        document.body.removeChild(el);
+      }
+
+      var copyPhoneBtn = document.getElementById('copy-phone-btn');
+      if (copyPhoneBtn) {
+        copyPhoneBtn.addEventListener('click', function () {
+          copyText('0905-593-666', '已複製報名專線：0905-593-666');
+        });
+      }
+
+      var copyLinkBtn = document.getElementById('copy-link-btn');
+      if (copyLinkBtn) {
+        copyLinkBtn.addEventListener('click', function () {
+          copyText('山的記憶｜花蓮・卓溪 2天1夜深度歷史與自然之旅（政治大學正門出發，報名專線 0905-593-666）', '已複製行程推薦資訊');
+        });
+      }
+
+
+      // 3. 線上報名表單：保留自訂介面並於背景串接 Google 表單
+      var GOOGLE_FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSdVIzDwYaSt8eA_xN4DKTA2NbNwSr_P4P2dmFLnu6CDdJAeEw/formResponse';
+      // 填入您 Google 表單對應的 entry.XXXXXXXXX 欄位代碼即可自動寫入後台試算表
+      var ENTRY_MAP = {
+        name: 'entry.1238104545',
+        phone: 'entry.1135051799',
+        email: 'entry.1232954284',
+        count: 'entry.1200657612',
+        note: 'entry.49825552'
+      };
+
+      var bookingForm = document.getElementById('booking-form');
+      var bookingModal = document.getElementById('booking-modal');
+      var closeModalBtn = document.getElementById('close-modal-btn');
+      var modalSummary = document.getElementById('modal-summary');
+
+      if (bookingForm && bookingModal && modalSummary) {
+        bookingForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = document.getElementById('reg-name').value.trim();
+          var phone = document.getElementById('reg-phone').value.trim();
+          var email = document.getElementById('reg-email').value.trim();
+          var count = document.getElementById('reg-count').value;
+          var date = document.getElementById('reg-date').value || '待領隊聯繫確認梯次';
+          var noteInput = document.getElementById('reg-note').value.trim();
+          var note = noteInput || '無';
+          var combinedNote = (date !== '待領隊聯繫確認梯次' ? '希望出發日期：' + date + '｜' : '') + note;
+
+          var params = new URLSearchParams();
+          params.append(ENTRY_MAP.name, name);
+          params.append(ENTRY_MAP.phone, phone);
+          params.append(ENTRY_MAP.email, email);
+          params.append(ENTRY_MAP.count, count);
+          params.append(ENTRY_MAP.note, combinedNote);
+          try {
+            fetch(GOOGLE_FORM_ACTION, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: params.toString()
+            });
+          } catch (err) {}
+
+          modalSummary.innerHTML = ''
+            + '<div><span class="font-semibold text-forest-dark">聯絡人：</span>' + escapeHtml(name) + '</div>'
+            + '<div><span class="font-semibold text-forest-dark">電話：</span>' + escapeHtml(phone) + '</div>'
+            + '<div><span class="font-semibold text-forest-dark">信箱：</span>' + escapeHtml(email) + '</div>'
+            + '<div><span class="font-semibold text-forest-dark">報名人數：</span>' + escapeHtml(count) + '</div>'
+            + '<div><span class="font-semibold text-forest-dark">出發日期：</span>' + escapeHtml(date) + '</div>'
+            + '<div><span class="font-semibold text-forest-dark">備註：</span>' + escapeHtml(note) + '</div>';
+
+          bookingModal.classList.remove('hidden');
+          showToast('報名資料已送出！');
+          bookingForm.reset();
+        });
+      }
+
+      if (closeModalBtn && bookingModal) {
+        closeModalBtn.addEventListener('click', function () {
+          bookingModal.classList.add('hidden');
+        });
+        bookingModal.addEventListener('click', function (e) {
+          if (e.target === bookingModal) {
+            bookingModal.classList.add('hidden');
+          }
+        });
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, function (m) {
+          return {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+          }[m];
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
